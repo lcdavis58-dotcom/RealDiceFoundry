@@ -1,0 +1,592 @@
+/* ============================================================
+   Real Dice Foundry — Module Styles
+   ============================================================ */
+
+/* --- Chat button --- */
+.rdf-chat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.rdf-chat-btn:hover {
+  opacity: 1;
+  color: var(--color-text-hyperlink, #b5321a);
+}
+
+/* --- Dialog shared --- */
+.real-dice-foundry .rdf-instructions {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  font-size: 0.875rem;
+}
+
+/* --- Roll summary tags --- */
+.rdf-roll-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.rdf-roll-tag {
+  background: var(--color-bg-option, #f0ede5);
+  border: 1px solid var(--color-border-light-primary, #c9c7b8);
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.rdf-roll-tag em {
+  font-weight: 400;
+  font-style: normal;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  margin-left: 4px;
+}
+
+/* --- Status message --- */
+.rdf-status {
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  margin: 0.5rem 0;
+}
+
+.rdf-status.error {
+  color: var(--color-text-hyperlink, #b5321a);
+  font-weight: 600;
+}
+
+/* --- Camera preview --- */
+.rdf-preview {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border: 1px solid var(--color-border-light-primary, #c9c7b8);
+  border-radius: 4px;
+  margin: 0.5rem 0;
+  background: #000;
+}
+
+/* --- Results --- */
+.rdf-results {
+  margin: 0.5rem 0;
+  border: 1px solid var(--color-border-light-primary, #c9c7b8);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.rdf-result-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #e4e1d6);
+  font-size: 0.875rem;
+}
+
+.rdf-result-row:last-child {
+  border-bottom: none;
+}
+
+.rdf-result-formula {
+  font-weight: 700;
+  min-width: 48px;
+}
+
+.rdf-result-values {
+  flex: 1;
+  color: var(--color-text-dark-secondary, #4b4a44);
+}
+
+.rdf-result-total {
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 32px;
+  text-align: right;
+}
+
+.rdf-result-type {
+  font-size: 0.75rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  min-width: 60px;
+  text-align: right;
+}
+
+.rdf-result-camera {
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+
+.rdf-result-fallback {
+  font-size: 0.7rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  font-style: italic;
+  margin-left: auto;
+}
+
+.rdf-chat-fallback {
+  font-size: 0.75rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+}
+
+/* --- Action buttons --- */
+.rdf-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.rdf-btn {
+  padding: 4px 12px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: filter 0.1s;
+}
+
+.rdf-btn:hover { filter: brightness(1.1); }
+.rdf-btn:active { filter: brightness(0.95); }
+
+.rdf-btn-primary {
+  background: var(--color-bg-btn, #4e4c44);
+  color: #fff;
+  border-color: var(--color-border-dark, #222);
+}
+
+.rdf-btn-secondary {
+  background: var(--color-bg-option, #f0ede5);
+  color: var(--color-text-dark-primary, #1a1a1a);
+  border-color: var(--color-border-light-primary, #c9c7b8);
+}
+
+.rdf-btn-success {
+  background: #3a7d44;
+  color: #fff;
+  border-color: #2a5c32;
+}
+
+.rdf-btn-danger {
+  background: var(--color-bg-btn-danger, #8b0000);
+  color: #fff;
+  border-color: #5a0000;
+}
+
+/* --- Dice builder --- */
+.rdf-builder {
+  padding: 0.5rem 0;
+}
+
+.rdf-builder-hint {
+  font-size: 0.8rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  margin-bottom: 0.6rem;
+}
+
+.rdf-builder-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border-light-primary, #c9c7b8);
+}
+
+.rdf-builder-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.rdf-dice-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin-bottom: 0.6rem !important;
+  width: 100% !important;
+}
+
+.rdf-dice-row .rdf-count {
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 28px !important;
+}
+
+.rdf-d-label {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.rdf-dice-row .rdf-dx {
+  flex: 0 0 64px !important;
+  width: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
+  height: 28px !important;
+}
+
+.rdf-dice-row .rdf-damage-type {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 1px !important;
+  max-width: 200px !important;  /* cap the width so it doesn't grow too large */
+  height: 28px !important;
+  font-size: 0.9rem !important;
+  box-sizing: border-box !important;
+}
+
+.rdf-dice-row .rdf-remove-row {
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  font-size: 0.75rem !important;
+  background: none !important;
+  border: 1px solid var(--color-text-hyperlink, #b5321a) !important;
+  border-radius: 3px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--color-text-hyperlink, #b5321a) !important;
+  cursor: pointer !important;
+}
+
+.rdf-dice-row .rdf-remove-row:hover {
+  background: var(--color-text-hyperlink, #b5321a) !important;
+  color: #fff !important;
+}
+
+#rdf-add-row {
+  margin-top: 0.25rem;
+}
+
+/* --- Chat card --- */
+.rdf-chat-card {
+  border: 1px solid var(--color-border-light-primary, #c9c7b8);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.rdf-chat-header {
+  background: var(--color-bg-option, #f0ede5);
+  padding: 0.3rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--color-border-light-primary, #c9c7b8);
+}
+
+.rdf-chat-body {
+  padding: 0.25rem 0;
+}
+
+.rdf-chat-result {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #e4e1d6);
+}
+
+.rdf-chat-result:last-child {
+  border-bottom: none;
+}
+
+.rdf-chat-formula {
+  font-weight: 700;
+  min-width: 48px;
+}
+
+.rdf-chat-sep {
+  color: var(--color-text-dark-secondary, #4b4a44);
+}
+
+.rdf-chat-values {
+  flex: 1;
+}
+
+.rdf-chat-type {
+  font-size: 0.75rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+}
+
+.rdf-chat-image {
+  border-bottom: 1px solid var(--color-border-light-primary, #c9c7b8);
+  background: #000;
+  text-align: center;
+}
+
+.rdf-chat-image img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.rdf-chat-outcome-row {
+  padding: 0.25rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-top: 1px solid var(--color-border-light-tertiary, #e4e1d6);
+}
+
+.rdf-chat-outcome-row.rdf-hit {
+  color: #3a7d44;
+}
+
+.rdf-chat-outcome-row.rdf-miss {
+  color: var(--color-text-hyperlink, #b5321a);
+}
+
+/*-----Select Camera------*/
+.rdf-device-card {
+  border: 1px solid var(--color-border-light-primary, #c9c7b8);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--color-bg-option, #f0ede5);
+  margin-bottom: 0.6rem;
+  width: 100%;
+}
+
+.rdf-device-card.active {
+  border-color: var(--color-text-hyperlink, #b5321a);
+}
+
+.rdf-device-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--color-border-light-primary, #c9c7b8);
+  gap: 1rem;
+}
+
+.rdf-device-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rdf-device-active-tag {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--color-text-hyperlink, #b5321a);
+}
+
+.rdf-device-select-btn {
+  padding: 2px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-light-primary, #c9c7b8);
+  background: var(--color-bg-option, #f0ede5);
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rdf-device-select-btn.selected {
+  background: #3a7d44;
+  color: #fff;
+  border-color: #2a5c32;
+}
+
+.rdf-device-preview {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.rdf-device-preview img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  margin: 0 auto;
+}
+
+.rdf-device-grid {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.rdf-cs-status {
+  font-size: 0.8rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+/* --- Tabbed dialog --- */
+.dice-builder-dialog .tabs {
+  border-bottom: 1px solid var(--color-border-light-primary, #c9c7b8);
+  margin-bottom: 0.75rem;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.dice-builder-dialog .tabs .item {
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  font-size: 0.85rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dice-builder-dialog .tabs .item.active {
+  border-bottom-color: var(--color-text-hyperlink, #b5321a);
+  color: var(--color-text-dark-primary, #1a1a1a);
+  font-weight: 600;
+}
+
+/* --- Action/Damage tab shared --- */
+.rdf-tab-actor {
+  font-size: 0.8rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.rdf-form-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.rdf-form-row label {
+  min-width: 80px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.rdf-form-row-inline {
+  align-items: center;
+}
+
+.rdf-select {
+  flex: 1;
+  height: 28px;
+  font-size: 0.85rem;
+}
+
+.rdf-crit-note {
+  font-size: 0.75rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  font-style: italic;
+}
+
+.rdf-no-actor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.rdf-no-actor i {
+  font-size: 2rem;
+  opacity: 0.4;
+}
+
+/* --- Damage preview --- */
+.rdf-damage-preview {
+  background: var(--color-bg-option, #f0ede5);
+  border: 1px solid var(--color-border-light-primary, #c9c7b8);
+  border-radius: 4px;
+  padding: 0.4rem 0.75rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.rdf-preview-formula {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.rdf-preview-type {
+  color: var(--color-text-dark-secondary, #4b4a44);
+  text-transform: capitalize;
+}
+
+.rdf-preview-breakdown {
+  font-size: 0.75rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  font-style: italic;
+}
+
+/* --- Chat result additions --- */
+.rdf-chat-breakdown {
+  font-size: 0.75rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  padding: 0.1rem 0.6rem 0.3rem;
+  font-style: italic;
+}
+
+.rdf-expertise-notes {
+  padding: 0.25rem 0.6rem;
+  border-top: 1px solid var(--color-border-light-tertiary, #e4e1d6);
+}
+
+.rdf-note {
+  font-size: 0.75rem;
+  color: var(--color-text-dark-secondary, #4b4a44);
+  margin-bottom: 0.15rem;
+}
+
+.rdf-result-outcome {
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-left: auto;
+}
+
+.rdf-hit { color: #3a7d44; }
+.rdf-miss { color: var(--color-text-dark-secondary, #4b4a44); }
+.rdf-critical-success { color: #b8860b; }
+.rdf-critical-failure { color: var(--color-text-hyperlink, #b5321a); }
+.rdf-crit { color: #b8860b; font-style: italic; }
+
+.rdf-success .rdf-chat-header { background: #d4edda; }
+.rdf-failure .rdf-chat-header { background: #f8d7da; }

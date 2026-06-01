@@ -1,0 +1,47 @@
+<div class="rdf-builder">
+  <p class="rdf-builder-hint">Specify the dice you are about to roll physically.</p>
+
+  <div id="rdf-dice-rows">
+    <div class="rdf-dice-row">
+      <input class="rdf-count" type="number" min="1" max="20" value="1" title="Count" />
+      <span class="rdf-d-label">d</span>
+      <select class="rdf-dx" title="Die size">
+        <option value="4">4</option>
+        <option value="6" selected>6</option>
+        <option value="8">8</option>
+        <option value="10">10</option>
+        <option value="12">12</option>
+        <option value="20">20</option>
+        <option value="100">100</option>
+      </select>
+      <input class="rdf-damage-type" type="text" placeholder="Damage type" value="Untyped" />
+      <button type="button" class="rdf-remove-row" title="Remove">
+        <i class="fas fa-minus"></i>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" id="rdf-add-row" class="rdf-btn rdf-btn-secondary">
+    <i class="fas fa-plus"></i> Add Dice
+  </button>
+</div>
+
+<script>
+  document.getElementById("rdf-add-row").addEventListener("click", () => {
+    const container = document.getElementById("rdf-dice-rows");
+    const existing = container.querySelector(".rdf-dice-row");
+    const clone = existing.cloneNode(true);
+    clone.querySelector(".rdf-count").value = 1;
+    clone.querySelector(".rdf-dx").value = 6;
+    clone.querySelector(".rdf-damage-type").value = "Untyped";
+    clone.querySelector(".rdf-remove-row").addEventListener("click", (e) => {
+      e.target.closest(".rdf-dice-row").remove();
+    });
+    container.appendChild(clone);
+  });
+
+  document.querySelector(".rdf-remove-row").addEventListener("click", (e) => {
+    const rows = document.querySelectorAll(".rdf-dice-row");
+    if (rows.length > 1) e.target.closest(".rdf-dice-row").remove();
+  });
+</script>

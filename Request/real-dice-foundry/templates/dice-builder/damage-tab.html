@@ -1,0 +1,79 @@
+<div class="rdf-damage-tab">
+  {{#if hasActor}}
+    <p class="rdf-tab-actor">
+      <i class="fas fa-user"></i> {{actorName}}
+    </p>
+
+    <div class="rdf-form-row">
+      <label>Weapon</label>
+      <select id="rdf-damage-strike-select" class="rdf-select">
+        {{#each strikes}}
+          <option value="{{this.slug}}">
+            {{this.label}} ({{this.diceCount}}{{this.dieSize}}{{#if this.flatMod}}{{#if (gt this.flatMod 0)}}+{{/if}}{{this.flatMod}}{{/if}} {{this.damageType}})
+          </option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="rdf-form-row rdf-form-row-inline">
+      <label for="rdf-critical-toggle">Critical Hit</label>
+      <input type="checkbox" id="rdf-critical-toggle" />
+      <span class="rdf-crit-note">Dice double on a critical, flat modifiers do not.</span>
+    </div>
+
+    <div id="rdf-damage-preview" class="rdf-damage-preview">
+      {{#with (lookup strikes 0)}}
+        <span class="rdf-preview-formula">
+          {{this.diceCount}}{{this.dieSize}}
+          {{#if this.flatMod}}
+            {{#if (gt this.flatMod 0)}}+{{/if}}{{this.flatMod}}
+          {{/if}}
+        </span>
+        <span class="rdf-preview-type">{{this.damageType}}</span>
+        {{#if this.flatBreakdown}}
+          <span class="rdf-preview-breakdown">({{this.flatBreakdown}})</span>
+        {{/if}}
+      {{/with}}
+    </div>
+
+  {{else}}
+    <div class="rdf-no-actor">
+      <i class="fas fa-user-slash"></i>
+      <p>Select a token on the canvas to use the Damage tab.</p>
+    </div>
+  {{/if}}
+</div>
+
+<script>
+  (function() {
+    const strikeSelect = document.getElementById("rdf-damage-strike-select");
+    const critToggle = document.getElementById("rdf-critical-toggle");
+    const preview = document.getElementById("rdf-damage-preview");
+    const strikes = {{{json strikes}}};
+
+    function updatePreview() {
+      if (!strikeSelect || !preview) return;
+      const slug = strikeSelect.value;
+      const strike = strikes.find(s => s.slug === slug);
+      if (!strike) return;
+
+      const isCrit = critToggle?.checked ?? false;
+      const diceCount = isCrit ? strike.diceCount * 2 : strike.diceCount;
+      const modStr = strike.flatMod > 0 ? ` + ${strike.flatMod}`
+                   : strike.flatMod < 0 ? ` - ${Math.abs(strike.flatMod)}`
+                   : "";
+      const breakdownStr = strike.flatBreakdown?.length
+        ? `(${strike.flatBreakdown.join(", ")})`
+        : "";
+
+      preview.innerHTML = `
+        <span class="rdf-preview-formula">${diceCount}${strike.dieSize}${modStr}</span>
+        <span class="rdf-preview-type">${strike.damageType}</span>
+        ${breakdownStr ? `<span class="rdf-preview-breakdown">${breakdownStr}</span>` : ""}
+      `;
+    }
+
+    if (strikeSelect) strikeSelect.addEventListener("change", updatePreview);
+    if (critToggle) critToggle.addEventListener("change", updatePreview);
+  })();
+</script>

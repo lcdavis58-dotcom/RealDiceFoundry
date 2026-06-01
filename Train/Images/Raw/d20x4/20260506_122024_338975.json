@@ -1,0 +1,28 @@
+{
+  "version": "6.1.3",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "d20x4",
+      "points": [
+        [
+          324.42477876106193,
+          222.3008849557522
+        ],
+        [
+          400.53097345132744,
+          292.212389380531
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "rectangle",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "20260506_122024_338975.jpg",
+  "imageData": null,
+  "imageHeight": 480,
+  "imageWidth": 640
+}

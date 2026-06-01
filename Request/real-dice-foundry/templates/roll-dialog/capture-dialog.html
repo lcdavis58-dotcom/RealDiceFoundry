@@ -1,0 +1,35 @@
+<div class="rdf-dialog-body">
+  <p class="rdf-instructions">{{instructions}}</p>
+
+  {{!-- Dice being rolled --}}
+  <div class="rdf-roll-summary">
+    {{#each rollRequest}}
+      <span class="rdf-roll-tag">{{this.formula}} <em>{{this.damage_type}}</em></span>
+    {{/each}}
+  </div>
+
+  {{!-- Status message --}}
+  <p id="rdf-status-msg" class="rdf-status">{{localize RDF.Dialog.Waiting}}</p>
+
+  {{!-- Camera preview --}}
+  <img id="rdf-preview-img" class="rdf-preview" src="" alt="Captured frame" style="display:none;" />
+
+  {{!-- Results section --}}
+  <div id="rdf-results-section" class="rdf-results" style="display:none;"></div>
+
+  {{!-- Actions --}}
+  <div class="rdf-actions">
+    <button id="rdf-capture-btn" class="rdf-btn rdf-btn-primary">
+      <i class="fas fa-camera"></i> {{localize RDF.Dialog.Capture}}
+    </button>
+    <button id="rdf-retry-btn" class="rdf-btn rdf-btn-secondary" style="display:none;">
+      <i class="fas fa-redo"></i> {{localize RDF.Dialog.Retry}}
+    </button>
+    <button id="rdf-submit-btn" class="rdf-btn rdf-btn-success" style="display:none;">
+      <i class="fas fa-check"></i> {{localize RDF.Dialog.Submit}}
+    </button>
+    <button id="rdf-cancel-btn" class="rdf-btn rdf-btn-danger">
+      <i class="fas fa-times"></i> {{localize RDF.Dialog.Cancel}}
+    </button>
+  </div>
+</div>

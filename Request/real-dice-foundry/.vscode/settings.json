@@ -1,0 +1,7 @@
+{
+  "files.associations": {
+    "*-tab.html": "handlebars",
+    "camera-select.html": "handlebars",
+    "roll-dialog.html": "handlebars"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "real-dice-foundry",
+  "title": "Real Dice Foundry",
+  "description": "Replaces Foundry dice rolls with physical dice results captured via camera and identified by a machine learning algorithm.",
+  "version": "1.2.0.1",
+  "compatibility": {
+    "minimum": "11",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "RealDiceFoundry"
+    }
+  ],
+  "esmodules": [
+  "scripts/main.js",
+  "scripts/api.js",
+  "scripts/roll-dialog.js",
+  "scripts/camera-select.js",
+  "scripts/pf2e.js"
+],
+  "styles": [
+    "styles/module.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "flags": {}
+}

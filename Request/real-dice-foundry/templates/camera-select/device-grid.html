@@ -1,0 +1,31 @@
+<div class="rdf-camera-select">
+  <p class="rdf-cs-status" style="display:none;"></p>
+
+  <div class="rdf-cs-loading" style="display:none;">
+    <i class="fas fa-spinner fa-spin"></i>
+    <span>{{localize "RDF.CameraSelect.Loading"}}</span>
+  </div>
+
+  <div class="rdf-cs-error" style="display:none;">
+    <i class="fas fa-exclamation-triangle"></i>
+    <span></span>
+  </div>
+
+  <div class="rdf-cs-empty" style="display:none;">
+    <i class="fas fa-video-slash"></i>
+    <span>{{localize "RDF.CameraSelect.NoDevices"}}</span>
+  </div>
+
+  <div class="rdf-device-grid"></div>
+
+  <div class="rdf-cs-actions">
+    <button type="button" id="rdf-refresh-cameras" class="rdf-btn rdf-btn-secondary">
+      <i class="fas fa-sync-alt"></i> {{localize "RDF.CameraSelect.Refresh"}}
+    </button>
+    <div class="rdf-cs-actions-right">
+      <button type="button" id="rdf-close-camera" class="rdf-btn rdf-btn-secondary">
+        <i class="fas fa-times"></i> {{localize "RDF.CameraSelect.Close"}}
+      </button>
+    </div>
+  </div>
+</div>

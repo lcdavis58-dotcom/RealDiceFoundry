@@ -1,0 +1,123 @@
+<div class="rdf-action-tab">
+  {{#if hasActor}}
+    <p class="rdf-tab-actor">
+      <i class="fas fa-user"></i> {{actorName}}
+    </p>
+
+    <div class="rdf-form-row">
+      <label>Action Type</label>
+      <select id="rdf-action-type" class="rdf-select">
+        <option value="strike">Strike (Attack Roll)</option>
+        <option value="skill">Skill Check</option>
+        <option value="save">Saving Throw</option>
+      </select>
+    </div>
+
+    {{!-- Strike options --}}
+    <div id="rdf-strike-options" class="rdf-conditional-section">
+      <div class="rdf-form-row">
+        <label>Weapon</label>
+        <select id="rdf-strike-select" class="rdf-select">
+          {{#each strikes}}
+            <option value="{{this.slug}}">{{this.label}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="rdf-form-row">
+        <label>Attack</label>
+        <select id="rdf-variant-select" class="rdf-select">
+          {{#each strikes.[0].variants}}
+            <option value="{{this.index}}">{{this.label}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="rdf-form-row">
+        <label>Visibility</label>
+        <select id="rdf-flat-check" class="rdf-select">
+          <option value="">Normal</option>
+          <option value="concealed">Concealed (DC 5)</option>
+          <option value="hidden">Hidden (DC 11)</option>
+        </select>
+      </div>
+
+      <div class="rdf-form-row rdf-form-row-inline">
+        <label for="rdf-off-guard-toggle">Target Off-Guard</label>
+        <input type="checkbox" id="rdf-off-guard-toggle"
+          {{#if attackerIsOffGuard}}checked disabled{{/if}} />
+        <span class="rdf-crit-note">
+          {{#if attackerIsOffGuard}}
+            Auto: {{attackerOffGuardReason}}
+          {{else}}
+            Flanking, surprise, or other situational off-guard.
+          {{/if}}
+        </span>
+      </div>
+    </div>  {{!-- closes rdf-strike-options --}}
+
+    {{!-- Skill options --}}
+    <div id="rdf-skill-options" class="rdf-conditional-section" style="display:none;">
+      <div class="rdf-form-row">
+        <label>Skill</label>
+        <select id="rdf-skill-select" class="rdf-select">
+          {{#each skills}}
+            <option value="{{this.slug}}">{{this.label}} ({{this.rankLabel}} {{this.totalModifier}})</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+
+    {{!-- Save options --}}
+    <div id="rdf-save-options" class="rdf-conditional-section" style="display:none;">
+      <div class="rdf-form-row">
+        <label>Save</label>
+        <select id="rdf-save-select" class="rdf-select">
+          {{#each saves}}
+            <option value="{{this.slug}}">{{this.label}} ({{this.rankLabel}} {{this.totalModifier}})</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+
+  {{else}}
+    <div class="rdf-no-actor">
+      <i class="fas fa-user-slash"></i>
+      <p>Select a token on the canvas to use the Action tab.</p>
+    </div>
+  {{/if}}
+</div>
+
+<script>
+(function() {
+  const actionType = document.getElementById("rdf-action-type");
+  const strikeOpts = document.getElementById("rdf-strike-options");
+  const skillOpts = document.getElementById("rdf-skill-options");
+  const saveOpts = document.getElementById("rdf-save-options");
+  const strikeSelect = document.getElementById("rdf-strike-select");
+  const variantSelect = document.getElementById("rdf-variant-select");
+
+  const strikes = {{{json strikes}}};
+
+  function showSection(type) {
+    strikeOpts.style.display = type === "strike" ? "" : "none";
+    skillOpts.style.display = type === "skill" ? "" : "none";
+    saveOpts.style.display = type === "save" ? "" : "none";
+  }
+
+  if (actionType) {
+    actionType.addEventListener("change", () => showSection(actionType.value));
+  }
+
+  if (strikeSelect) {
+    strikeSelect.addEventListener("change", () => {
+      const slug = strikeSelect.value;
+      const strike = strikes.find(s => s.slug === slug);
+      if (!strike || !variantSelect) return;
+      variantSelect.innerHTML = strike.variants
+        .map((v, i) => `<option value="${i}">${v.label}</option>`)
+        .join("");
+    });
+  }
+})();
+</script>
